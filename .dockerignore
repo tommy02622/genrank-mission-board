@@ -1,0 +1,17 @@
+# 비밀·캐시·로컬 산출물은 이미지에 절대 포함하지 않음
+.git
+.cache
+.env
+.env.*
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.venv
+venv
+.railway
+docs
+tests
+video
+*.md
+.DS_Store

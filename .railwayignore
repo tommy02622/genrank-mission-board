@@ -1,0 +1,11 @@
+# railway up 업로드에서 제외 — 실행에 필요한 app/ static/ Dockerfile만 올린다
+docs/
+tests/
+video/
+.cache/
+.env
+.env.*
+__pycache__/
+*.pyc
+render.yaml
+README.md

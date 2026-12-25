@@ -1,0 +1,24 @@
+# Render 폴백 배포용 Blueprint (1순위는 Railway, docs/DEPLOY.md 참고)
+# sync: false 항목은 첫 동기화 때 Render 대시보드에서 직접 입력합니다. 키 값을 이 파일에 적지 마세요.
+services:
+  - type: web
+    name: genrank-diagnosis
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      - key: GENRANK_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

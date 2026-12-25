@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뺏긴 질문 되찾기 — 이번 주 미션 보드 | GenRank</title>
+  <meta name="description" content="경쟁사에게 뺏긴 AI 추천 질문을 주간 미션 카드로 골라 실행하고, AI가 실제로 읽은 출처 페이지를 역추적하는 주간 액션 보드입니다. (출처: GenRank.com)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="뺏긴 질문 되찾기 — GenRank 미션 보드" />
+  <meta property="og:title" content="뺏긴 질문 되찾기 — 이번 주 미션 보드" />
+  <meta property="og:description" content="경쟁사에게 뺏긴 AI 질문을 주간 미션으로 실행하고, AI가 읽은 출처 페이지를 역추적해 다음 주 측정으로 변화를 확인하세요." />
+  <meta property="og:image" content="/static/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="뺏긴 질문 되찾기 — 이번 주 미션 보드" />
+  <meta name="twitter:description" content="경쟁사에게 뺏긴 AI 질문을 주간 미션 카드로 점검하고 AI가 읽은 출처 페이지를 역추적합니다." />
+  <meta name="twitter:image" content="/static/og-card.svg" />
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문 바로가기</a>
+  <div class="page-wrap">
+    <!-- 모드 안내 배너 (mock/live 구분) -->
+    <div id="mode-banner" class="mode-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- 브라우저 저장소 폴백 경고 배너 -->
+    <div id="storage-banner" class="notice-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- 히어로 -->
+    <header class="hero">
+      <div class="hero-top">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          주간 AI 노출 액션 보드
+        </p>
+        <div id="meta-strip" class="meta-strip">
+          <span id="meta-week" class="meta-chip meta-chip-primary">측정 주 확인 중...</span>
+          <span class="meta-chip">출처: GenRank.com</span>
+        </div>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-accent">뺏긴 질문</span> 되찾기 — 이번 주 미션 보드
+      </h1>
+      <p class="hero-desc">
+        경쟁사에게 뺏긴 AI 질문을 주간 미션으로 고르고, AI가 읽은 출처 페이지를 점검한 뒤
+        다음 주 측정으로 변화를 확인합니다.
+      </p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- 재방문자 저장 미션 안내 배너 -->
+      <section id="revisit-banner" class="revisit-banner hidden" aria-label="저장된 주간 미션 안내"></section>
+
+      <!-- STEP 01: 브랜드 대결 입력 카드 -->
+      <section class="card input-card" aria-label="브랜드 비교 입력">
+        <div class="card-head">
+          <div class="section-head-row">
+            <span class="section-badge badge-step">STEP 01</span>
+            <h2 class="section-title">대결할 내 브랜드와 경쟁사를 선택하세요</h2>
+          </div>
+          <p class="section-sub">
+            브랜드 이름을 검색해 후보에서 확정한 뒤 이번 주 미션 보드를 엽니다.
+          </p>
+        </div>
+
+        <!-- mock 모드 빠른 체험 영역 -->
+        <div id="mock-quick-box" class="quick-box hidden">
+          <p class="quick-label">예시 데이터로 바로 체험해 보세요 (가상 브랜드)</p>
+          <div class="quick-actions">
+            <button type="button" id="btn-demo-omission" class="btn btn-secondary">
+              미션 보드 체험 (햇살치킨 vs 달빛치킨)
+            </button>
+            <button type="button" id="btn-demo-healthy" class="btn btn-ghost">
+              방어 모드 체험 (달빛치킨 vs 햇살치킨)
+            </button>
+          </div>
+        </div>
+
+        <!-- live 모드 빠른 체험 영역 (실존 브랜드 쌍) -->
+        <div id="live-quick-box" class="quick-box hidden">
+          <p class="quick-label">실데이터로 바로 체험해 보세요 (실존 브랜드 대결)</p>
+          <div id="live-quick-actions" class="quick-actions">
+            <button type="button" class="btn btn-secondary" data-live-me="교촌치킨" data-live-rival="BBQ">
+              교촌치킨 vs BBQ
+            </button>
+            <button type="button" class="btn btn-ghost" data-live-me="올리브영" data-live-rival="다이소">
+              올리브영 vs 다이소
+            </button>
+            <button type="button" class="btn btn-ghost" data-live-me="스타벅스" data-live-rival="메가커피">
+              스타벅스 vs 메가커피
+            </button>
+          </div>
+        </div>
+
+        <div class="picker-grid">
+          <!-- 내 브랜드 -->
+          <div class="picker-block">
+            <label for="input-me" class="field-label">내 브랜드</label>
+            <div class="search-row">
+              <input
+                id="input-me"
+                type="search"
+                class="text-input"
+                placeholder="예: 교촌치킨"
+                autocomplete="off"
+                aria-controls="results-me"
+              />
+              <button type="button" id="btn-search-me" class="btn btn-outline">검색</button>
+            </div>
+            <div id="selected-me" class="selected-pill hidden"></div>
+            <div id="results-me" class="candidate-list" role="listbox" aria-label="내 브랜드 검색 후보" aria-live="polite"></div>
+          </div>
+
+          <!-- 경쟁사 -->
+          <div class="picker-block">
+            <label for="input-rival" class="field-label">비교할 경쟁사</label>
+            <div class="search-row">
+              <input
+                id="input-rival"
+                type="search"
+                class="text-input"
+                placeholder="예: BBQ"
+                autocomplete="off"
+                aria-controls="results-rival"
+              />
+              <button type="button" id="btn-search-rival" class="btn btn-outline">검색</button>
+            </div>
+            <div id="selected-rival" class="selected-pill hidden"></div>
+            <div id="results-rival" class="candidate-list" role="listbox" aria-label="경쟁사 검색 후보" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- 카테고리 선택 -->
+        <div class="category-row">
+          <label for="select-category" class="field-label">비교 카테고리 (자동 제안 · 수정 가능)</label>
+          <select id="select-category" class="select-input">
+            <option value="">브랜드를 선택하면 카테고리가 자동으로 제안됩니다</option>
+          </select>
+        </div>
+
+        <!-- 실행 버튼 -->
+        <div class="submit-row">
+          <button type="button" id="btn-diagnose" class="btn btn-primary" disabled>
+            이번 주 미션 보드 열기
+          </button>
+          <button type="button" id="btn-swap" class="btn btn-ghost" disabled>
+            내 브랜드 ↔ 경쟁사 바꾸기
+          </button>
+        </div>
+      </section>
+
+      <!-- 로딩 / 오류 상태 -->
+      <section id="loading-box" class="state-box loading-box hidden" role="status" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">GenRank 데이터를 조회해 이번 주 미션 보드를 준비하는 중입니다...</p>
+      </section>
+
+      <section id="error-box" class="state-box error-box hidden" role="alert">
+        <h3 class="state-title">요청을 처리하지 못했습니다</h3>
+        <p id="error-text" class="state-desc"></p>
+        <div id="error-actions" class="error-actions hidden"></div>
+      </section>
+
+      <!-- 미션 보드 결과 영역 -->
+      <article id="board-section" class="board hidden" aria-label="이번 주 미션 보드 결과">
+        <!-- 4-A. 주간 미션 보드 헤더 카드 -->
+        <section id="board-header-card" class="card board-header-card">
+          <div class="report-top-row">
+            <div class="badge-group" id="report-badges"></div>
+            <div class="header-actions">
+              <button type="button" id="btn-scroll-coach" class="btn btn-outline btn-sm">
+                AI 코치 분석
+              </button>
+              <button type="button" id="btn-scroll-share" class="btn btn-primary btn-sm">
+                VS 카드 저장
+              </button>
+              <button type="button" id="btn-copy-link-top" class="btn btn-outline btn-sm">
+                대결 링크 복사
+              </button>
+            </div>
+          </div>
+
+          <!-- 시뮬레이션 예시 알림 배너 (simulated_next_week=true 시 노출) -->
+          <div id="sim-banner" class="sim-banner hidden" role="status" aria-live="polite"></div>
+
+          <!-- 브랜드 대결 구도 -->
+          <div id="report-pair" class="report-pair" aria-label="비교 브랜드 및 카테고리"></div>
+
+          <!-- 보드 핵심 KPI 3종 -->
+          <div id="board-kpis" class="board-kpis" aria-label="미션 보드 핵심 지표"></div>
+
+          <!-- 지역 역전 배지 스트립 (데이터 없으면 hidden) -->
+          <div id="region-badges-strip" class="region-badges-strip hidden" aria-label="지역 순위 격차 배지"></div>
+
+          <!-- 주간 재측정 스코어보드 (이전 주 저장 미션 판정 / mock 시뮬레이션 토글) -->
+          <div id="weekly-scoreboard" class="weekly-scoreboard hidden" aria-label="주간 재측정 스코어보드"></div>
+
+          <p id="report-meta" class="report-meta"></p>
+          <div id="report-partial-banner" class="notice-banner hidden"></div>
+        </section>
+
+        <!-- 4-B. 이번 주 미션 보드 (메인 섹션 1 — 보드 헤더 직후 최상단 배치) -->
+        <section id="mission-board-section" class="card mission-board-section">
+          <div class="card-head">
+            <div class="section-head-row">
+              <span class="section-badge badge-mission">MISSION 01</span>
+              <span class="section-badge badge-measured">GenRank 실측</span>
+              <h2 class="section-title">이번 주 공략 미션 보드</h2>
+            </div>
+            <p class="section-sub">
+              경쟁사에게 뺏긴 질문 중 이번 주에 점검할 미션 1~3장을 담아 실행하고, 완료 후 다음 주 재측정으로 변화를 확인하세요.
+            </p>
+          </div>
+
+          <!-- 필터 바 -->
+          <div id="mission-filters" class="filter-bar hidden" role="group" aria-label="미션 필터"></div>
+
+          <!-- 미션 카드 리스트 -->
+          <div id="mission-list" class="mission-list"></div>
+
+          <!-- 더 보기 버튼 (3장 초과 시) -->
+          <div id="mission-more-wrap" class="mission-more-wrap hidden">
+            <button type="button" id="btn-mission-more" class="btn btn-outline btn-sm"></button>
+          </div>
+
+          <!-- 방어 모드 (미션 0개 & 안정 브랜드일 때) -->
+          <div id="defense-mode-box" class="defense-mode-box hidden" aria-label="방어 모드"></div>
+        </section>
+
+        <!-- 4-C. 출처 역추적 — AI가 실제로 읽은 페이지 (메인 섹션 2) -->
+        <section id="cited-pages-section" class="card cited-pages-section">
+          <div class="card-head">
+            <div class="section-head-row">
+              <span class="section-badge badge-source">SOURCE 02</span>
+              <span class="section-badge badge-measured">GenRank 실측</span>
+              <h2 class="section-title">AI가 실제로 읽은 페이지 역추적</h2>
+            </div>
+            <p class="section-sub">
+              카테고리 전체 AI 답변에서 실제로 인용된 대표 페이지 목록입니다. [AI 구조 해부]로 본문 구조와 우리 브랜드의 빈틈을 점검하거나, 링크를 열어 직접 확인하세요.
+            </p>
+          </div>
+
+          <div id="cited-type-filters" class="filter-bar" role="group" aria-label="출처 유형 필터"></div>
+          <div id="cited-pages-list" class="cited-pages-list"></div>
+        </section>
+
+        <!-- 4-D. AI 전략 코치 패널 (LLM 판단 · 우선순위 재조정 · 주간 계획) -->
+        <section id="ai-coach-section" class="card ai-coach-section" aria-label="AI 전략 코치">
+          <div class="card-head ai-coach-head">
+            <div class="ai-coach-head-main">
+              <div class="section-head-row">
+                <span class="section-badge badge-ai">AI 해석·초안</span>
+                <h2 class="section-title">AI 전략 코치</h2>
+                <span id="llm-status-badge" class="badge badge-llm-off" role="status" aria-live="polite">
+                  LLM 연결 상태 확인 중...
+                </span>
+              </div>
+              <p class="section-sub ai-distinction-note">
+                수치는 <strong>GenRank 실측</strong>, 아래는 <strong>AI 해석·초안</strong>입니다. 근거 팩(E1~En) 기반 가설이며 인과 단정이나 순위 보장이 아닙니다.
+              </p>
+            </div>
+            <div class="ai-coach-actions">
+              <button type="button" id="btn-llm-analyze" class="btn btn-primary" disabled>
+                AI 코치 분석 실행
+              </button>
+              <span id="ai-coach-btn-reason" class="ai-btn-reason hidden"></span>
+            </div>
+          </div>
+
+          <div id="ai-coach-idle" class="ai-coach-idle">
+            <p id="ai-coach-idle-text" class="ai-coach-idle-text">
+              [AI 코치 분석 실행] 버튼을 누르면 현재 대결의 근거 데이터를 바탕으로 LLM 원인 가설과 주간 실행 계획을 생성합니다. (자동 호출하지 않습니다.)
+            </p>
+          </div>
+
+          <div id="ai-coach-loading" class="ai-coach-loading hidden" role="status" aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <p class="ai-coach-loading-text">
+              LLM이 진단 근거 팩을 검토해 원인 가설·우선순위·주간 계획을 정리하는 중입니다...
+            </p>
+          </div>
+
+          <div id="ai-coach-setup" class="ai-coach-setup hidden" role="region" aria-label="LLM 설정 안내"></div>
+
+          <div id="ai-coach-error" class="ai-coach-error hidden" role="alert"></div>
+
+          <div id="ai-coach-result" class="ai-coach-result hidden" tabindex="-1" aria-live="polite" aria-label="AI 전략 코치 분석 결과"></div>
+        </section>
+
+        <!-- 4-E. 공유용 VS 확산 카드 (메인 섹션 3) -->
+        <section id="share-card-section" class="card share-card-section">
+          <div class="card-head">
+            <div class="section-head-row">
+              <span class="section-badge badge-share">SHARE 03</span>
+              <h2 class="section-title">공유용 VS 미션 카드 (1080×1080)</h2>
+            </div>
+            <p class="section-sub">
+              팀 메신저·월요 보고·SNS에 바로 공유할 수 있는 정사각형 VS 카드입니다. 출처·측정 주·분모·고지 문구가 이미지 안에 함께 포함됩니다.
+            </p>
+          </div>
+
+          <div class="share-layout">
+            <div class="share-preview-col">
+              <div id="share-card-preview" class="share-card-preview" aria-label="VS 확산 카드 미리보기"></div>
+            </div>
+            <div class="share-controls-col">
+              <div class="share-control-group">
+                <label for="share-mission-select" class="field-label">카드에 담을 대표 미션</label>
+                <select id="share-mission-select" class="select-input"></select>
+                <p class="share-helper">
+                  미션 보드에서 미션을 선택하거나 완료 체크하면 카드 미리보기에 즉시 반영됩니다.
+                </p>
+              </div>
+
+              <div class="share-actions">
+                <button type="button" id="btn-download-png" class="btn btn-primary">
+                  PNG 이미지 저장
+                </button>
+                <button type="button" id="btn-share-native" class="btn btn-secondary hidden">
+                  모바일 공유
+                </button>
+                <button type="button" id="btn-copy-image" class="btn btn-outline">
+                  이미지 복사
+                </button>
+                <button type="button" id="btn-copy-link" class="btn btn-outline">
+                  대결 링크 복사
+                </button>
+                <button type="button" id="btn-copy-summary" class="btn btn-ghost">
+                  텍스트 요약 복사
+                </button>
+              </div>
+              <p id="share-feedback" class="share-feedback hidden" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-E. 하단 접이식/탭 상세 근거 패널 -->
+        <section id="evidence-panel-section" class="card evidence-panel-section">
+          <button
+            type="button"
+            id="btn-evidence-toggle"
+            class="evidence-accordion-btn"
+            aria-expanded="false"
+            aria-controls="evidence-panel-body"
+          >
+            <span class="evidence-toggle-left">
+              <span class="section-badge badge-ev">상세 근거</span>
+              <span class="evidence-toggle-title">
+                상세 근거 데이터 펼치기 (4주 순위 추세 · AI 서비스별 · 출처 그래프 · 지역 · 규칙 판정)
+              </span>
+            </span>
+            <span id="evidence-toggle-chevron" class="evidence-chevron" aria-hidden="true">▼</span>
+          </button>
+
+          <div id="evidence-panel-body" class="evidence-panel-body hidden">
+            <div id="evidence-tabs" class="evidence-tabs" role="tablist" aria-label="상세 근거 탭">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" tabindex="0" data-tab="trend" id="tab-btn-trend" aria-controls="tab-panel-trend">
+                4주 추세
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="surfaces" id="tab-btn-surfaces" aria-controls="tab-panel-surfaces">
+                AI 서비스별
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="sources" id="tab-btn-sources" aria-controls="tab-panel-sources">
+                출처·지역 상세
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" data-tab="verdict" id="tab-btn-verdict" aria-controls="tab-panel-verdict">
+                규칙 판정 요약
+              </button>
+            </div>
+
+            <!-- 탭 1: 4주 추세 -->
+            <div id="tab-panel-trend" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-trend">
+              <p class="section-sub tab-intro">포함률은 4주간 측정 횟수(trials) 대비 언급 횟수(mentions) 기준입니다.</p>
+              <div id="ranking-summary" class="kpi-grid"></div>
+              <figure id="trend-chart-box" class="chart-box"></figure>
+              <div id="trend-break-note" class="notice-banner hidden"></div>
+              <div class="table-scroll">
+                <table class="data-table" id="trend-table">
+                  <thead>
+                    <tr>
+                      <th>측정 주</th>
+                      <th>내 브랜드 순위</th>
+                      <th>경쟁사 순위</th>
+                      <th>방법론 버전</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 탭 2: AI 서비스별 -->
+            <div id="tab-panel-surfaces" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-surfaces">
+              <p class="section-sub tab-intro">각 AI 서비스별 언급 횟수 / 측정 횟수(분모 명시)와 포함률입니다.</p>
+              <div class="table-scroll">
+                <table class="data-table" id="surface-table">
+                  <thead>
+                    <tr>
+                      <th>AI 서비스</th>
+                      <th>내 브랜드 (언급/측정)</th>
+                      <th>경쟁사 (언급/측정)</th>
+                      <th>상태</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 탭 3: 출처·지역 상세 -->
+            <div id="tab-panel-sources" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-sources">
+              <p id="source-denom-note" class="section-sub tab-intro"></p>
+              <figure id="source-chart-box" class="chart-box"></figure>
+              <div class="table-scroll">
+                <table class="data-table" id="source-table">
+                  <thead>
+                    <tr>
+                      <th>출처 유형</th>
+                      <th>내 브랜드 인용</th>
+                      <th>경쟁사 인용</th>
+                      <th>격차</th>
+                      <th>카테고리 인용(비율)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+
+              <h4 class="subsection-title">지역별 순위 비교</h4>
+              <div id="regions-grid" class="regions-grid"></div>
+            </div>
+
+            <!-- 탭 4: 규칙 판정 요약 (기존 진단 판정 스탬프 + 누락 유형 + 처방 근거 이동) -->
+            <div id="tab-panel-verdict" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-verdict">
+              <p class="section-sub tab-intro">
+                규칙 기반 진단 엔진이 분류한 전체 판정 요약과 누락 유형 근거입니다.
+              </p>
+              <div class="verdict-core detail-verdict-core">
+                <div id="report-verdict-stamp" class="verdict-stamp" role="status"></div>
+                <h3 id="report-headline" class="report-headline"></h3>
+              </div>
+              <div id="report-verdict-kpis" class="verdict-kpis hidden" aria-label="핵심 비교 지표 요약"></div>
+
+              <h4 class="subsection-title">누락 유형 판정</h4>
+              <div id="omission-cards" class="omission-grid"></div>
+
+              <h4 class="subsection-title">엔진 요약 점검 항목</h4>
+              <div id="prescription-list" class="prescription-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4-F. 고지 및 출처 -->
+        <section class="card disclaimer-card">
+          <ul id="report-notices" class="notice-list"></ul>
+          <p class="attribution-line" id="report-attribution">출처: GenRank.com</p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>AI 추천 순위는 브랜드의 품질·판매 순위가 아닙니다.</p>
+      <p>데이터 출처: GenRank.com · 뺏긴 질문 되찾기 주간 미션 보드</p>
+    </footer>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
